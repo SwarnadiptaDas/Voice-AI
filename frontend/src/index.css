@@ -1,0 +1,43 @@
+:root {
+  --bg: #12141c;
+  --surface: #1b1e29;
+  --surface-2: #232733;
+  --hairline: rgba(236, 233, 226, 0.09);
+  --text: #ece9e2;
+  --muted: #8b8f9c;
+  --signal: #e8a33d;   /* user / recording — "on air" amber */
+  --agent: #5fa8d3;    /* agent / speaking — signal-lamp cyan */
+  --danger: #d9695f;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--agent);
+  outline-offset: 3px;
+}

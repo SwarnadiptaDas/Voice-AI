@@ -1,0 +1,310 @@
+.console {
+  min-height: 100vh;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 40px;
+}
+
+/* ---------- Header ---------- */
+
+.console__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.console__brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.console__brand-mark {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 8px var(--signal);
+}
+
+.console__ticker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.console__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.console__dot--recording {
+  background: var(--signal);
+  box-shadow: 0 0 6px var(--signal);
+}
+.console__dot--speaking,
+.console__dot--processing {
+  background: var(--agent);
+  box-shadow: 0 0 6px var(--agent);
+}
+
+/* ---------- Stage / Orb ---------- */
+
+.console__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 56px 0 48px;
+}
+
+.orb {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle at 50% 45%, var(--surface-2), var(--surface));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.orb:disabled {
+  cursor: default;
+}
+
+.orb__ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  animation: breathe 4s ease-in-out infinite;
+}
+.orb__ring--2 {
+  inset: -14px;
+  opacity: 0.5;
+  animation-delay: -2s;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.04); opacity: 0.9; }
+}
+
+.orb--recording .orb__ring {
+  border-color: var(--signal);
+  animation: pulseRing 1.6s ease-out infinite;
+}
+.orb--recording .orb__ring--2 {
+  animation-delay: -0.8s;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.92); opacity: 0.9; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+.orb--speaking .orb__ring {
+  border-color: var(--agent);
+  animation: breathe 1.8s ease-in-out infinite;
+}
+
+.orb__mic {
+  width: 14px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--muted);
+  position: relative;
+}
+.orb__mic::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 22px;
+  height: 12px;
+  border: 2px solid var(--muted);
+  border-top: none;
+  border-radius: 0 0 11px 11px;
+  transform: translateX(-50%);
+}
+
+.orb__bars {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 56px;
+  z-index: 1;
+}
+.orb__bar {
+  width: 6px;
+  height: 56px;
+  border-radius: 3px;
+  background: var(--signal);
+  transform-origin: center;
+  transition: transform 90ms linear;
+}
+.orb--speaking .orb__bar {
+  background: var(--agent);
+}
+
+.orb__dots {
+  display: flex;
+  gap: 8px;
+}
+.orb__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--agent);
+  animation: dotPulse 1.2s ease-in-out infinite;
+}
+.orb__dot:nth-child(2) { animation-delay: 0.15s; }
+.orb__dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes dotPulse {
+  0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+.console__status {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.console__error {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--danger);
+  max-width: 440px;
+  text-align: center;
+}
+
+/* ---------- Log ---------- */
+
+.console__log {
+  border-top: 1px solid var(--hairline);
+  padding-top: 18px;
+  flex: 1;
+}
+
+.console__log-header {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.console__log-empty {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.console__log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.console__log-entry {
+  display: grid;
+  grid-template-columns: 68px 56px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  animation: fadeIn 260ms ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.console__log-time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.console__log-role {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+.console__log-entry--user .console__log-role { color: var(--signal); }
+.console__log-entry--agent .console__log-role { color: var(--agent); }
+.console__log-entry--system .console__log-role { color: var(--muted); }
+
+.console__log-text {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.console__log-entry--system .console__log-text {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 480px) {
+  .console {
+    padding: 20px 16px 32px;
+  }
+  .orb {
+    width: 148px;
+    height: 148px;
+  }
+  .console__log-entry {
+    grid-template-columns: 56px 50px 1fr;
+  }
+  .console__ticker {
+    font-size: 11px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .orb__ring,
+  .orb__ring--2,
+  .orb__dot {
+    animation: none;
+  }
+  .orb--recording .orb__ring {
+    border-color: var(--signal);
+    opacity: 0.9;
+  }
+  .orb--speaking .orb__ring {
+    border-color: var(--agent);
+    opacity: 0.9;
+  }
+  .console__log-entry {
+    animation: none;
+  }
+}
